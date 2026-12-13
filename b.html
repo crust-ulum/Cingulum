@@ -63,7 +63,7 @@ function htmlIze(x) {
     })
     let totalN = totalk.toLocaleString()
     let totalP = totalkp.toLocaleString()
-    return `${totalN} Name//Freq ${totalP}\n` + x.length==names.length?"[...]":(x.map((u)=>`${u[0]}: ${Number(u[1]).toLocaleString()}`).join("\n"))
+    return `${totalN} Name//Freq ${totalP}\n` + (x.length==names.length?"[...]":(x.map((u)=>`${u[0]}: ${Number(u[1]).toLocaleString()}`).join("\n")))
 }
 total = 0
 names.map((u)=>total+=Number(u[1]))
