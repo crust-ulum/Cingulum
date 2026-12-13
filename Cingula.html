@@ -87,10 +87,11 @@ e3.innerHTML += " <a href=\"https://crust-ulum.github.io/Cingulum/b.html\" style
 document.getElementById("amt").value = "50"
 document.getElementById("dcy").value = "1"
 setInterval(()=>{
-    dt = (Date.now()-Rt)/1000
+    let y = Number(document.getElementById("dcy").value)
+    let dt = (Date.now()-Rt)/1000
     Rt = Date.now()
-    RF = RF*(1-dt*Number(document.getElementById("dcy").value))
-    RL = RL*(1-dt*Number(document.getElementById("dcy").value))
+    RF = Math.max(Math.abs(RF*(1-dt*y)),0)
+    RL = Math.max(Math.abs(RL*(1-dt*y)),0)
     if (PRF != Math.floor(RF)) {
         PRF = Math.floor(RF)
         rollf(); rollk()
@@ -99,7 +100,7 @@ setInterval(()=>{
         PRL = Math.floor(RL)
         rolll(); rollk()
     }
-}, 0) // llama
+}, 0)
 </script>
 </body>
 </html>
