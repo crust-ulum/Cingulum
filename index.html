@@ -42181,7 +42181,7 @@ document.body.appendChild(document.createElement("br"))
 document.body.appendChild(document.createElement("br"))
 r = document.createElement("div")
 r.setAttribute("style","font-family:'consolas',monospace;font-size:20px;word-break:break-word;white-space:pre-line;color:white")
-r.innerHTML = "search a name by:\n[query] or [query]. => the beginning\n.[query] => the end\n.[query]. => containing\npress \"/\" to get a random name"
+r.innerHTML = `search names by:\n[query] or [query]. => the beginning\n.[query] => the end\n.[query]. => containing\npress \"/\" to get a random name\n<a href="./b.html" style="color:#ff0">last names...</a>`
 document.body.appendChild(r)
 document.addEventListener("keydown", (E)=>{
     if (E.key == "Enter") {
