@@ -100,7 +100,9 @@ document.addEventListener("keydown", (E)=>{
     if (E.key == "Enter") {
         r.innerHTML = htmlIze(search(e.value))
     }
-    e.setAttribute("style",estyle("#fff"))
+    if (!(E.key == "/" || E.key == "Enter")) {
+        e.setAttribute("style",estyle("#fff"))
+    }
 })
 setInterval(()=>{
     if (e.value.includes("/")) {
