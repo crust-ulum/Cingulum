@@ -56,14 +56,19 @@ function search(x) {
 }
 function htmlIze(x) {
     if (x.length == 0) return `No names.`
-    let totalk = 0
-    let totalkp = 0
+    let totalk = 0; let totalb = 0; let totalg = 0
+    let totalkp = 0; let totalbp = 0; let totalgp = 0
     x.map((u)=>{
         totalk++; totalkp += Number(u[1])
+        if (u[2] == "M") {
+            totalb++; totalbp += Number(u[1])
+        } else {
+            totalg++; totalgp += Number(u[1])
+        }
     })
-    let totalN = totalk.toLocaleString()
-    let totalP = totalkp.toLocaleString()
-    return `${totalN} Name//Freq ${totalP}\n` + (x.length==names.length?"[...]":(x.map((u)=>`${u[0]}: ${Number(u[1]).toLocaleString()}`).join("\n")))
+    let totalN = `${totalk.toLocaleString().fontcolor("#f8f")}`
+    let totalP = `${totalkp.toLocaleString().fontcolor("#f8f")}`
+    return `${totalN} Name//Freq ${totalP}\n` + x.map((u)=>`${u[0]}: ${Number(u[1]).toLocaleString()}`).join("\n").fontcolor("#f8f")
 }
 total = 0
 names.map((u)=>total+=Number(u[1]))
@@ -87,7 +92,7 @@ document.body.appendChild(document.createElement("br"))
 document.body.appendChild(document.createElement("br"))
 r = document.createElement("div")
 r.setAttribute("style","font-family:'consolas',monospace;font-size:20px;word-break:break-word;white-space:pre-line;color:white")
-r.innerHTML = `search names by:\n[query] or [query]. => the beginning\n.[query] => the end\n.[query]. => containing\npress \"/\" to get a random name\n<a href="https://crust-ulum.github.io/Cingulum/" style="color:#ff0">first names...</a>`
+r.innerHTML = `search last names by:\n[query] or [query]. => the beginning\n.[query] => the end\n.[query]. => containing\npress \"/\" to get a random name\n<a href="https://crust-ulum.github.io/Cingulum/" style="color:#ff0">first names...</a>`
 document.body.appendChild(r)
 document.addEventListener("keydown", (E)=>{
     if (E.key == "Enter") {
