@@ -81,12 +81,13 @@ function random() {
         i++
         total2 += Number(names[i][1])
     }
-    return names[i][0]
+    return names[i]
 }
 
 document.bgColor = "black"
 e = document.createElement("input")
-e.setAttribute("style","font-family:'consolas',monospace;font-size:50px;word-break:break-word;white-space:pre-line;background-color:black;width:100%;border:none;outline:1px solid #fff;color:#fff")
+estyle=(x)=>`font-family:'consolas',monospace;font-size:50px;word-break:break-word;white-space:pre-line;background-color:black;width:100%;border:none;outline:1px solid ${x};color:${x}`
+e.setAttribute("style",estyle("#fff"))
 e.setAttribute("type","text")
 document.body.appendChild(e)
 document.body.appendChild(document.createElement("br"))
@@ -99,10 +100,13 @@ document.addEventListener("keydown", (E)=>{
     if (E.key == "Enter") {
         r.innerHTML = htmlIze(search(e.value))
     }
+    e.setAttribute("style",estyle("#fff"))
 })
 setInterval(()=>{
     if (e.value.includes("/")) {
-        e.value = random()
+        let g = random()
+        e.value = g[0]
+        e.setAttribute("style",estyle(g[2]=="M"?"#88f":"#f88"))
         r.innerHTML = ""
     }
 }, 0) // what a dirty trick
