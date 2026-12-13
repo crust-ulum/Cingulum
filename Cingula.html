@@ -36,10 +36,16 @@ function randoml() {
     }
     return lastnames[i]
 }
-R = 0; Rt = Date.now(); PR = 0
-function roll() {
-    let g = [randomf(), randoml()]
-    e.innerHTML = (g[0][0]+" "+g[1][0]).fontcolor(g[0][2]=="M"?"#88f":"#f88")
+RF = 0; RL = 0; Rt = Date.now(); PRF = 0; PRL = 0
+RF_ = []; RL_ = []
+function rollf() {
+    RF_ = randomf()
+}
+function rolll() {
+    RL_ = randoml()
+}
+function rollk() {
+    e.innerHTML = ((RF_[0]==undefined?"":RF_[0])+(RL_[0]==undefined?"":" "+RL_[0])).fontcolor(RF_[2]==undefined?"#f8f":RF_[2]=="M"?"#88f":"#f88")
 }
 
 document.bgColor = "black"
@@ -48,28 +54,50 @@ e.setAttribute("style", `font-family:'consolas',monospace;font-size:70px;word-br
 document.body.appendChild(e)
 e.innerHTML = "_"
 document.body.appendChild(document.createElement("br"))
-e2 = document.createElement("button")
-e2.setAttribute("style", `font-family:'consolas',monospace;font-size:30px;word-break:break-word;white-space:pre-line;border:none;outline:1px solid #fff;background-color:black;color:#fff`)
-document.body.appendChild(e2)
-e2.onclick = () => {R = Number(document.getElementById("amt").value)}
-e2.textContent = "Roll"
+
+e2a = document.createElement("button")
+e2a.setAttribute("style", `font-family:'consolas',monospace;font-size:30px;word-break:break-word;white-space:pre-line;border:none;outline:1px solid #fff;background-color:black;color:#fff`)
+document.body.appendChild(e2a)
+e2a.onclick = () => {RF = Number(document.getElementById("amt").value), RL = Number(document.getElementById("amt").value)}
+e2a.textContent = "Roll"
+
+document.body.appendChild(document.createElement("br"))
+
+e2b = document.createElement("button")
+e2b.setAttribute("style", `font-family:'consolas',monospace;font-size:20px;word-break:break-word;white-space:pre-line;border:none;outline:1px solid #fff;background-color:black;color:#fff`)
+document.body.appendChild(e2b)
+e2b.onclick = () => {RF = Number(document.getElementById("amt").value)}
+e2b.textContent = "Roll First"
+
+e2c = document.createElement("button")
+e2c.setAttribute("style", `font-family:'consolas',monospace;font-size:20px;word-break:break-word;white-space:pre-line;border:none;outline:1px solid #fff;background-color:black;color:#fff`)
+document.body.appendChild(e2c)
+e2c.onclick = () => {RL = Number(document.getElementById("amt").value)}
+e2c.textContent = "Roll Last"
+
+
 e3 = document.createElement("div")
 e3.setAttribute("style", `font-family:'consolas',monospace;font-size:20px;word-break:break-word;white-space:pre-line;color:white`)
 document.body.appendChild(e3)
 document.body.appendChild(document.createElement("br"))
 e3.innerHTML = "Amount: <input id=\"amt\" type=\"number\" style=\"font-family:'Consolas',monospace;color:white;background-color:black;border:none;font-size:20px;outline:white solid 1px;width:150px\"></input>"
 e3.innerHTML += "\nDecay: <input id=\"dcy\" type=\"number\" style=\"font-family:'Consolas',monospace;color:white;background-color:black;border:none;font-size:20px;outline:white solid 1px;width:150px\"></input>"
-e3.innerHTML += "\n\n<a href=\"https://crust-ulum.github.io/Cingulum/\" style=\"color:#ff0\">first names...</a>"
-e3.innerHTML += " <a href=\"https://crust-ulum.github.io/Cingulum/b.html\" style=\"color:#ff0\">last names...</a>"
+e3.innerHTML += "\n\n<a href=\"https://crust-ulum.github.io/Cingulum/\" style=\"color:#ff0\">first names</a>"
+e3.innerHTML += " <a href=\"https://crust-ulum.github.io/Cingulum/b.html\" style=\"color:#ff0\">last names</a>"
 document.getElementById("amt").value = "50"
 document.getElementById("dcy").value = "1"
 setInterval(()=>{
     dt = (Date.now()-Rt)/1000
     Rt = Date.now()
-    R = R*(1-dt*Number(document.getElementById("dcy").value))
-    if (PR != Math.floor(R)) {
-        PR = Math.floor(R)
-        roll()
+    RF = RF*(1-dt*Number(document.getElementById("dcy").value))
+    RL = RL*(1-dt*Number(document.getElementById("dcy").value))
+    if (PRF != Math.floor(RF)) {
+        PRF = Math.floor(RF)
+        rollf(); rollk()
+    }
+    if (PRL != Math.floor(RL)) {
+        PRL = Math.floor(RL)
+        rolll(); rollk()
     }
 }, 0)
 </script>
